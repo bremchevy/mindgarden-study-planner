@@ -218,6 +218,74 @@
         html { scroll-behavior: auto; }
         * { transition: none !important; }
       }
+
+      /* ---------- Polish upgrade ---------- */
+      html{scroll-padding-top:24px}
+      body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+      ::selection{background:var(--sage-tint-2);color:var(--ink)}
+      ::-webkit-scrollbar{width:10px}
+      ::-webkit-scrollbar-track{background:var(--bg-soft)}
+      ::-webkit-scrollbar-thumb{background:var(--sage);border-radius:99px;border:2px solid var(--bg-soft)}
+      a,button{transition:all .25s ease}
+      .card{border-radius:22px;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+      .card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(60,74,52,.14)}
+      .btn,.preset{border-radius:999px}
+      .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+      .reveal.in{opacity:1;transform:none}
+      @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+      .growth-hero .nav-links{display:flex;gap:6px}
+      .growth-hero .nav-links a{position:relative;padding:12px 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+      .growth-hero .nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--sage-deep);border-radius:2px;transform:scaleX(0);transition:transform .25s}
+      .growth-hero .nav-links a:hover::after{transform:scaleX(1)}
+      .nav-actions{display:flex;align-items:center;gap:12px}
+      .nav-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid rgba(44,56,44,.35);color:inherit;cursor:pointer}
+      .nav-icon:hover{border-color:var(--sage-deep);color:var(--sage-deep)}
+      .menu-btn{display:none}
+      .mobile-nav{display:none;flex-direction:column;margin:0 5%;padding:6px 4px 16px;position:relative;z-index:5}
+      .mobile-nav.open{display:flex}
+      .mobile-nav a{padding:14px 2px;border-bottom:1px solid rgba(44,56,44,.18);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+      @media(max-width:900px){.growth-hero .nav-links{display:none}.menu-btn{display:inline-flex}}
+      @media(max-width:700px){.growth-hero .nav-cta{display:none}.growth-strip span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+      .templates-card{margin-top:22px}
+      .template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .template{border:1px solid var(--line);background:var(--surface-2);border-radius:18px;padding:22px;transition:transform .3s,box-shadow .3s}
+      .template:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(60,74,52,.13)}
+      .template .ttag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-deep);font-weight:700}
+      .template h3{margin:10px 0 8px;font-size:19px;color:var(--ink)}
+      .template p{color:var(--ink-soft);font-size:14px;margin:0 0 16px}
+      .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .tip{border:1px solid var(--line);background:var(--surface-2);border-radius:18px;padding:22px}
+      .tip h3{margin:0 0 8px;color:var(--sage-deep)}
+      .tip p{color:var(--ink-soft);font-size:14.5px;margin:0}
+      @media(max-width:820px){.template-grid,.tips-grid{grid-template-columns:1fr}}
+      .faq details{border-bottom:1px solid var(--line);padding:18px 2px}
+      .faq summary{font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";float:right;color:var(--sage-deep)}
+      .faq details[open] summary::after{content:"–"}
+      .faq p{color:var(--ink-soft);margin:10px 0 0;font-size:15px}
+      footer{flex-wrap:wrap;gap:16px}
+      .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+      .foot-links a{color:var(--ink-soft);text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+      .foot-links a:hover{color:var(--sage-deep)}
+      .to-top{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;background:var(--sage-deep);color:#fbfaf3;border:0;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .3s;z-index:70;box-shadow:0 14px 34px rgba(60,74,52,.3)}
+      .to-top.show{opacity:1;pointer-events:auto;transform:none}
+      .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--surface);border:1px solid var(--sage);color:var(--ink);padding:13px 24px;border-radius:999px;font-size:14px;z-index:120;opacity:0;transition:all .35s;pointer-events:none;max-width:min(92vw,480px);text-align:center;box-shadow:0 18px 40px rgba(60,74,52,.22)}
+      .toast.show{transform:translate(-50%,0);opacity:1}
+      .soon-backdrop{position:fixed;inset:0;background:rgba(44,56,44,.42);backdrop-filter:blur(3px);z-index:110;display:none;align-items:center;justify-content:center;padding:20px}
+      .soon-backdrop.open{display:flex}
+      .soon{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;max-width:440px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(44,56,44,.3);padding-bottom:40px}
+      .soon::before{content:"";display:block;height:150px;background:url("assets/growth-ferns.jpg") center 35%/cover}
+      .soon>*{margin-left:40px;margin-right:40px}
+      .soon-eyebrow{margin-top:32px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-deep);font-weight:700}
+      .soon h3{font-size:32px;margin:14px 40px 10px;color:var(--ink)}
+      .soon h3 em{color:var(--sage-deep)}
+      .soon p{color:var(--ink-soft);font-size:15px}
+      .soon-notify{display:flex;gap:8px;margin-top:22px}
+      .soon-notify input{flex:1;border:1px solid var(--line);border-radius:999px;padding:14px 20px;font-size:14px;background:var(--bg);color:var(--ink);min-width:0}
+      .soon-notify button{background:var(--sage-deep);color:#fbfaf3;border:0;border-radius:999px;padding:14px 22px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+      .soon-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+      .soon-close{margin-top:22px;background:var(--ink);color:var(--bg);border:0;padding:15px 32px;border-radius:999px;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;cursor:pointer}
     </style>
     <link rel="stylesheet" href="hero.css" />
     <script src="hero.js" defer></script>
@@ -225,8 +293,11 @@
   <body>
     <header class="growth-hero" id="gardenHero" aria-labelledby="heroHeading">
       <svg class="growth-symbols" aria-hidden="true"><defs><symbol id="growthLogo" viewBox="0 0 32 32"><path d="M16 28V15M16 19C6 20 4 14 4 8c7-1 14 2 12 11Zm0-5C16 7 20 4 28 4c1 8-4 12-12 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
-      <div class="growth-strip"><span>A STUDY SPACE THAT'S ON YOUR SIDE.</span><button id="sceneControl" type="button" aria-pressed="false" aria-label="Pause garden animation"><span class="scene-icon" aria-hidden="true">Ⅱ</span> <span id="sceneControlText">Pause motion</span></button></div>
-    <nav class="nav" aria-label="Main navigation"><a class="wordmark" href="#gardenHero"><svg><use href="#growthLogo"/></svg>MindGarden</a><div class="nav-mid">BIG DREAMS. SMALL STEPS.</div><a class="nav-cta" href="#tasks">Let's grow <span>↗</span></a></nav>
+      <div class="growth-strip"><span>A STUDY SPACE THAT'S ON YOUR SIDE. · ACCOUNTS &amp; SYNC COMING SOON</span><button id="sceneControl" type="button" aria-pressed="false" aria-label="Pause garden animation"><span class="scene-icon" aria-hidden="true">Ⅱ</span> <span id="sceneControlText">Pause motion</span></button></div>
+    <nav class="nav" aria-label="Main navigation"><a class="wordmark" href="#gardenHero"><svg><use href="#growthLogo"/></svg>MindGarden</a>
+      <div class="nav-links"><a href="#tasks">Tasks</a><a href="#timer">Timer</a><a href="#planner">Planner</a><a href="#templates">Templates</a></div>
+      <div class="nav-actions"><button class="nav-icon" id="accountBtn" type="button" aria-label="Account"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></button><a class="nav-cta" href="#tasks">Let's grow <span>↗</span></a><button class="nav-icon menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"><a href="#tasks">Tasks</a><a href="#timer">Timer</a><a href="#planner">Planner</a><a href="#templates">Templates</a></nav>
     <div class="c-hero"><div class="c-copy"><div class="eyebrow"><span class="c-pill">GROWTH LOOKS GOOD ON YOU</span></div><h1 id="heroHeading">A little<br />less <span class="c-chaos">chaos.</span><br />A lot more<br /><em>you.</em><svg class="c-underline" viewBox="0 0 250 25"><path d="M4 14Q108-8 244 9M15 22Q149 2 218 18" fill="none" stroke="#f07444" stroke-width="5" stroke-linecap="round"/></svg></h1><p>Big things start with one small task.<br />Find your focus, make your plan, and<br />grow into whatever comes next.</p><a class="button c-button" href="#tasks">Make room for good things <span>↗</span></a><div class="c-note">A study space that’s on your side.</div></div>
       <div class="c-art"><span aria-hidden="true" class="c-doodle doodle-1">✳</span><div class="c-photo" aria-hidden="true"><img src="assets/growth-ferns.jpg" alt="" width="1400" height="1800" fetchpriority="high" decoding="async"/></div><div class="c-sticker" aria-hidden="true"><span>YOU DON'T HAVE TO<br />DO IT ALL.</span><strong>Just<br /><em>start.</em></strong><svg viewBox="0 0 80 80"><path d="M15 60Q62 78 62 23M37 38 62 15 73 45" fill="none" stroke="#303721" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><a class="c-focus" href="#timer" aria-label="Open your focus timer"><div><span class="c-focus-dot"></span> YOUR FOCUS TIMER <span>↗</span></div><strong id="heroClock" aria-hidden="true">25:00</strong><div class="c-focus-bottom"><span>One thing at a time.</span><span class="c-pause" aria-hidden="true">↗</span></div></a><div class="c-flower" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><radialGradient id="petal"><stop stop-color="#967cc6"/><stop offset="1" stop-color="#c7b1ef"/></radialGradient></defs><g fill="url(#petal)" stroke="#9476bf" stroke-width="1"><ellipse cx="100" cy="57" rx="30" ry="53"/><ellipse cx="100" cy="57" rx="30" ry="53" transform="rotate(60 100 100)"/><ellipse cx="100" cy="57" rx="30" ry="53" transform="rotate(120 100 100)"/><ellipse cx="100" cy="57" rx="30" ry="53" transform="rotate(180 100 100)"/><ellipse cx="100" cy="57" rx="30" ry="53" transform="rotate(240 100 100)"/><ellipse cx="100" cy="57" rx="30" ry="53" transform="rotate(300 100 100)"/></g><circle cx="100" cy="100" r="27" fill="#e7eea3"/><circle cx="94" cy="95" r="3" fill="#475034"/><circle cx="108" cy="95" r="3" fill="#475034"/><path d="M91 104q9 11 19 0" fill="none" stroke="#475034" stroke-width="2" stroke-linecap="round"/></svg></div><span class="c-handwritten" aria-hidden="true">progress, not perfection.</span><span aria-hidden="true" class="c-doodle doodle-2">✦</span></div>
     </div><div class="c-footer" aria-hidden="true"><span>LESS PRESSURE.</span><span>MORE PROGRESS. ↗</span><span>LESS PRESSURE.</span><span>MORE PROGRESS. ↗</span></div>
@@ -306,6 +377,8 @@
                 <button type="button" class="preset" data-mins="15" aria-pressed="false">15 min</button>
                 <button type="button" class="preset" data-mins="25" aria-pressed="true">25 min</button>
                 <button type="button" class="preset" data-mins="50" aria-pressed="false">50 min</button>
+                <button type="button" class="preset" data-mins="5" aria-pressed="false">5 min</button>
+                <button type="button" class="preset" data-mins="90" aria-pressed="false">90 min</button>
               </div>
 
               <div class="timer-controls">
@@ -347,14 +420,57 @@
         </div>
       </div>
 
+      <section class="card templates-card" id="templates" aria-labelledby="templatesHeading">
+        <div class="card-head"><h2 id="templatesHeading">Study templates</h2></div>
+        <p class="lede">Six gentle starting points. Add one and it lands in today's tasks, ready to tick off.</p>
+        <div class="template-grid" id="templateGrid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="tipsHeading">
+        <div class="card-head"><h2 id="tipsHeading">Grow well</h2></div>
+        <p class="lede">Small habits, tended daily.</p>
+        <div class="tips-grid">
+          <article class="tip"><h3>Start tiny</h3><p>Two minutes counts. Open the book, write the heading, solve one question — momentum does the rest.</p></article>
+          <article class="tip"><h3>Recall, don't reread</h3><p>Close the notes and say it back. Struggling to remember is what makes it stick.</p></article>
+          <article class="tip"><h3>Rest is study too</h3><p>Breaks consolidate memory. Step away, drink water, look at something green.</p></article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="faqHeading">
+        <div class="card-head"><h2 id="faqHeading">Questions</h2></div>
+        <div class="faq">
+          <details><summary>How does the planner work?</summary><p>Tell it your topic and available minutes. It splits the time into gentle focus blocks with a break, and can set the timer to your first block.</p></details>
+          <details><summary>What session length should I pick?</summary><p>25 minutes suits most study. Use 5 or 15 for a quick start on hard days, 50 or 90 for deep work when you are already in flow.</p></details>
+          <details><summary>Will my tasks sync across devices?</summary><p>Accounts and sync are coming soon. For now your session lives on this device — tap the account icon to join first access.</p></details>
+          <details><summary>Is MindGarden free?</summary><p>The planner, timer and templates here are free to use. Anything premium will be clearly marked before it asks for anything.</p></details>
+        </div>
+      </section>
+
       <footer>
         <span class="brand">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.5 2.5 6.5 7 5.5Z"/><path d="M12 10.5c0-3.2 2.4-5 6.5-5 0 4.2-2.2 6-6.5 5Z"/></svg>
           MindGarden
         </span>
+        <nav class="foot-links" aria-label="Footer"><a href="#tasks">Tasks</a><a href="#timer">Timer</a><a href="#planner">Planner</a><a href="#templates">Templates</a></nav>
         <span>Concept and build by Raji Ayatullah</span>
       </footer>
     </div>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+    <div class="soon-backdrop" id="soonBackdrop">
+      <div class="soon" role="dialog" aria-modal="true" aria-labelledby="soonTitle">
+        <p class="soon-eyebrow">MindGarden · Coming Soon</p>
+        <h3 id="soonTitle">Your garden, <em>everywhere.</em></h3>
+        <p id="soonText">Accounts and sync are on their way — your tasks, streaks and plans on every device. For now, everything you grow stays right here.</p>
+        <div class="soon-notify">
+          <input id="soonEmail" type="email" placeholder="Your email for first access" aria-label="Email for first access" />
+          <button id="soonNotify" type="button">Notify me</button>
+        </div>
+        <p class="soon-note" id="soonNote">First access, new templates, nothing else.</p>
+        <button class="soon-close" id="soonClose" type="button">Keep growing</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
       (function () {
@@ -682,6 +798,81 @@
           timerMsg.textContent = "Timer set to your first block — " + firstBlockMins + " minutes. Press Start when you're ready.";
           document.getElementById("timer").scrollIntoView({ behavior: "smooth", block: "start" });
         });
+
+
+        /* ---------------- Templates, coming soon, polish ---------------- */
+        var toastEl = document.getElementById("toast");
+        var toastTimer = null;
+        function showToast(msg){
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+        }
+        var TEMPLATES = [
+          { tag:"Revision", name:"Chapter revision", desc:"Reread, recall, then test yourself on one chapter.", title:"Revise one chapter + self-test", subject:"Revision", mins:40 },
+          { tag:"Flashcards", name:"Flashcard round", desc:"Twenty cards, say each answer out loud before flipping.", title:"Flashcards — 20 cards aloud", subject:"Recall", mins:20 },
+          { tag:"Past papers", name:"Timed questions", desc:"Exam conditions, one section, then mark honestly.", title:"Timed past-paper section + marking", subject:"Exam practice", mins:50 },
+          { tag:"Writing", name:"Essay outline", desc:"Plan the argument first. Introduction last.", title:"Essay outline — argument + evidence", subject:"Writing", mins:30 },
+          { tag:"Languages", name:"Vocabulary garden", desc:"Ten new words, each in a sentence of your own.", title:"10 new words in sentences", subject:"Languages", mins:15 },
+          { tag:"Deep work", name:"Problem set", desc:"Hardest problems first, while your mind is fresh.", title:"Problem set — hardest first", subject:"Deep work", mins:60 }
+        ];
+        var templateGrid = document.getElementById("templateGrid");
+        TEMPLATES.forEach(function(t){
+          var card = document.createElement("article");
+          card.className = "template";
+          card.innerHTML = '<p class="ttag">' + t.tag + ' · ' + t.mins + ' min</p><h3>' + t.name + '</h3><p>' + t.desc + '</p>';
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "btn ghost small"; btn.textContent = "Add to today";
+          btn.addEventListener("click", function(){
+            tasks.push({ id: nextId++, title: t.title, subject: t.subject, mins: t.mins, done: false });
+            renderTasks(); renderProgress();
+            showToast(t.name + " added to today's tasks.");
+            document.getElementById("tasks").scrollIntoView({ behavior:"smooth", block:"start" });
+          });
+          card.appendChild(btn);
+          templateGrid.appendChild(card);
+        });
+
+        var soonBackdrop = document.getElementById("soonBackdrop");
+        function openSoon(){ soonBackdrop.classList.add("open"); }
+        function closeSoon(){ soonBackdrop.classList.remove("open"); }
+        document.getElementById("accountBtn").addEventListener("click", openSoon);
+        document.getElementById("soonClose").addEventListener("click", closeSoon);
+        soonBackdrop.addEventListener("click", function(e){ if (e.target === soonBackdrop) closeSoon(); });
+        document.getElementById("soonNotify").addEventListener("click", function(){
+          var em = document.getElementById("soonEmail").value.trim();
+          var note = document.getElementById("soonNote");
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ note.textContent = "Enter a valid email and we will keep your place."; return; }
+          try{ localStorage.setItem("mindgarden-first-access", em); }catch(e){}
+          note.textContent = "You are on the list — first access, coming to " + em + ".";
+          showToast("First access saved. We will write when accounts open.");
+        });
+
+        var menuBtn = document.getElementById("menuBtn");
+        var mobileNav = document.getElementById("mobileNav");
+        menuBtn.addEventListener("click", function(){
+          var open = mobileNav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        mobileNav.querySelectorAll("a").forEach(function(a){
+          a.addEventListener("click", function(){ mobileNav.classList.remove("open"); });
+        });
+
+        var revealEls = document.querySelectorAll(".card,.template,.tip,.faq details");
+        revealEls.forEach(function(el){ el.classList.add("reveal"); });
+        if ("IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+          }, { threshold: .1 });
+          revealEls.forEach(function(el){ io.observe(el); });
+        } else { revealEls.forEach(function(el){ el.classList.add("in"); }); }
+
+        var toTop = document.getElementById("toTop");
+        window.addEventListener("scroll", function(){
+          toTop.classList.toggle("show", window.scrollY > 700);
+        }, { passive:true });
+        toTop.addEventListener("click", function(){ window.scrollTo({ top:0, behavior:"smooth" }); });
 
         /* ---------------- Init ---------------- */
         renderTasks();
